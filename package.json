@@ -1,0 +1,217 @@
+{
+  "name": "adblock-filter-syntax",
+  "displayName": "Adblock Filter Syntax",
+  "description": "Syntax highlighting and editing tools for Adblock Plus, AdGuard, uBlock Origin, and hosts files",
+  "version": "1.1.5",
+  "publisher": "serhiyguryev",
+  "author": {
+    "name": "Serhiy Guryev"
+  },
+  "icon": "images/icon.png",
+  "license": "GPLv3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/serhiyguryev/vscode-adblock"
+  },
+  "bugs": {
+    "url": "https://github.com/serhiyguryev/vscode-adblock/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "adblock",
+    "adguard",
+    "ublock",
+    "filter list",
+    "content blocking"
+  ],
+  "main": "./extension.js",
+  "files": [
+    "extension.js",
+    "tools.js",
+    "language-configuration.json",
+    "images/**",
+    "syntaxes/out/**",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:grammar": "node ./scripts/build-grammar.mjs",
+    "check": "npm run build:grammar && node ./scripts/validate-extension.mjs",
+    "lint": "eslint .",
+    "test": "npm run build:grammar && node --test",
+    "verify": "npm run lint && npm run build:grammar && node ./scripts/validate-extension.mjs && node --test",
+    "package": "npm run verify && vsce package --allow-missing-repository && node ./scripts/normalize-vsix.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^9.0.0",
+    "plist": "^3.1.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0",
+    "yauzl": "^3.4.0",
+    "yazl": "^2.5.1"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "adblock.joinWithComma",
+        "title": "Join Lines with Commas",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.joinWithVerticalBar",
+        "title": "Join Lines with Vertical Bars",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.splitByComma",
+        "title": "Split Comma-Separated Values",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.splitByVerticalBar",
+        "title": "Split Vertical-Bar-Separated Values",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.sortUniqueAscending",
+        "title": "Sort Lines: Ascending and Unique",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.sortUniqueDescending",
+        "title": "Sort Lines: Descending and Unique",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.sortCommaAscending",
+        "title": "Sort Comma-Separated Values: Ascending and Unique",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.sortCommaDescending",
+        "title": "Sort Comma-Separated Values: Descending and Unique",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.sortVerticalBarAscending",
+        "title": "Sort Vertical-Bar-Separated Values: Ascending and Unique",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.sortVerticalBarDescending",
+        "title": "Sort Vertical-Bar-Separated Values: Descending and Unique",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      },
+      {
+        "command": "adblock.normalizeRules",
+        "title": "Normalize Rules",
+        "enablement": "editorLangId == adblock && editorHasSelection"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "adblock.tools",
+        "label": "Adblock Tools"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "adblock.tools",
+          "when": "editorLangId == adblock && editorHasSelection",
+          "group": "modification@10"
+        }
+      ],
+      "adblock.tools": [
+        {
+          "command": "adblock.joinWithComma",
+          "group": "join@1"
+        },
+        {
+          "command": "adblock.joinWithVerticalBar",
+          "group": "join@2"
+        },
+        {
+          "command": "adblock.splitByComma",
+          "group": "split@1"
+        },
+        {
+          "command": "adblock.splitByVerticalBar",
+          "group": "split@2"
+        },
+        {
+          "command": "adblock.sortUniqueAscending",
+          "group": "sort-lines@1"
+        },
+        {
+          "command": "adblock.sortUniqueDescending",
+          "group": "sort-lines@2"
+        },
+        {
+          "command": "adblock.sortCommaAscending",
+          "group": "sort-commas@1"
+        },
+        {
+          "command": "adblock.sortCommaDescending",
+          "group": "sort-commas@2"
+        },
+        {
+          "command": "adblock.sortVerticalBarAscending",
+          "group": "sort-bars@1"
+        },
+        {
+          "command": "adblock.sortVerticalBarDescending",
+          "group": "sort-bars@2"
+        },
+        {
+          "command": "adblock.normalizeRules",
+          "group": "sort-lines@3"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "adblock",
+        "aliases": [
+          "adblock",
+          "adguard",
+          "ublock",
+          "hosts"
+        ],
+        "extensions": [
+          ".adblock",
+          ".filterlist"
+        ],
+        "filenames": [
+          "hosts"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "adblock",
+        "scopeName": "text.adblock",
+        "path": "./syntaxes/out/adblock.plist",
+        "embeddedLanguages": {
+          "source.js": "javascript"
+        }
+      },
+      {
+        "scopeName": "text.adblock.markdown.injection",
+        "path": "./syntaxes/out/markdown-adblock.plist",
+        "injectTo": [
+          "text.html.markdown"
+        ]
+      }
+    ]
+  }
+}

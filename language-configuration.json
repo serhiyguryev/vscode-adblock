@@ -1,0 +1,14 @@
+{
+    "comments": {
+        "lineComment": "!"
+    },
+    "brackets": [],
+    "autoClosingPairs": [],
+    "surroundingPairs": [],
+    "folding": {
+        "markers": {
+            "start": "^\\s*!#if\\s.+$",
+            "end": "^\\s*!#endif\\s*$"
+        }
+    }
+}
