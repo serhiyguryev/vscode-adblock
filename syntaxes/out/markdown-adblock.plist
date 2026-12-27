@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>name</key>
+    <string>Adblock Markdown Fences</string>
+    <key>scopeName</key>
+    <string>text.adblock.markdown.injection</string>
+    <key>injectionSelector</key>
+    <string>L:text.html.markdown</string>
+    <key>patterns</key>
+    <array>
+      <dict>
+        <key>begin</key>
+        <string>^\s*(`{3,}|~{3,})\s*(adblock|hosts)\s*$</string>
+        <key>beginCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.fenced.markdown</string>
+          </dict>
+          <key>2</key>
+          <dict>
+            <key>name</key>
+            <string>fenced_code.block.language.markdown</string>
+          </dict>
+        </dict>
+        <key>end</key>
+        <string>^\s*\1\s*$</string>
+        <key>endCaptures</key>
+        <dict>
+          <key>0</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.fenced.markdown</string>
+          </dict>
+        </dict>
+        <key>contentName</key>
+        <string>text.adblock</string>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>text.adblock</string>
+          </dict>
+        </array>
+      </dict>
+    </array>
+  </dict>
+</plist>
